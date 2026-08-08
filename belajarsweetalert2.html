@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Belajar SweetAlert2</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <style type="text/tailwindcss">
+            .h1{@apply font-bold mb-5 text-4xl;}  
+            .h2{@apply font-bold mb-2 text-3xl;}
+            .h3{@apply font-bold mb-2 text-2xl;}
+            .listDisc{@apply list-inside list-disc mb-2;}  
+            .listCircle{@apply list-inside list-[circle] ml-6;}
+            .p{@apply mb-2 text-justify;}
+            .arena{@apply border-2 border-dashed bg-indigo-100;}
+        </style>
+    </head>
+    <body class="p-2">
+        <h1 class="h1">Belajar SweetAlert2</h1>
+        <button type="button" id="tombol" class="focus:outline-none text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 cursor-pointer" onclick="Swal.fire('Tes','Latihan SweetAlert2','success')">Klik Aku!</button><br>
+        <button type="button" id="tombol2" class="focus:outline-none text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 cursor-pointer">Klik Aku 2!</button><br>
+        <button type="button" id="tombol3" class="focus:outline-none text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 cursor-pointer">Klik Aku 3!</button><br>
+        <button type="button" id="tombol4" class="focus:outline-none text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 cursor-pointer">Klik Aku 4!</button>
+        <template id="my-template">
+            <swal-title>Save changes to "Untitled 1" before closing?</swal-title>
+            <swal-icon type="warning" color="red"></swal-icon>
+            <swal-button type="confirm">Save As</swal-button>
+            <swal-button type="cancel">Cancel</swal-button>
+            <swal-button type="deny">Close without Saving</swal-button>
+            <swal-param name="allowEscapeKey" value="false"/>
+            <swal-param name="customClass" value='{ "popup": "my-popup" }'/>
+            <swal-function-param name="didOpen" value="popup => console.log(popup)"/>
+        </template>
+    </body>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        tombol2.addEventListener('click',()=>{
+            Swal.fire({
+                title:'Tes',
+                text:'Latihan SweetAlert2',
+                icon:'warning'
+            });
+        });
+        tombol3.addEventListener('click',()=>{
+            Swal.fire({
+                title:"Apakah kamu yakin?",
+                text:"Anda tidak dapat mengembalikannya lagi!",
+                icon:"warning",
+                showCancelButton:true,
+                confirmButtonColor:"#3085d6",
+                cancelButtonColor:"#d33",
+                confirmButtonText:"Ya, hapus itu!",
+                cancelButtonText:"Batal"
+            }).then((result)=>{
+                if(result.isConfirmed){
+                    Swal.fire({
+                        title: "Terhapus!",
+                        text: "File anda telah dihapus.",
+                        icon: "success"
+                    });
+                }
+            });
+        });
+        tombol4.addEventListener('click',()=>{
+            Swal.fire({
+                template: "#my-template"
+            });
+        });
+    </script>
+</html>
